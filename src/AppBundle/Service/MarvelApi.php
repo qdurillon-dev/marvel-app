@@ -35,7 +35,7 @@ class MarvelApi
         $query = $this->prepareQuery();
         $query['limit'] = $limit;
         $query['offset'] = $offset;
-        $response = Unirest\Request::get('http://gateway.marvel.com/v1/public/characters', $headers, $query);
+        $response = Unirest\Request::get('https://gateway.marvel.com/v1/public/characters', $headers, $query);
         $data = json_decode($response->raw_body, true);
         $list = $data['data']['results'];
         $characters = [];
@@ -50,7 +50,7 @@ class MarvelApi
     {
         $headers = ['Accept' => 'application/json'];
         $query = $this->prepareQuery();
-        $response = Unirest\Request::get('http://gateway.marvel.com/v1/public/characters/'.$id, $headers, $query);
+        $response = Unirest\Request::get('https://gateway.marvel.com/v1/public/characters/'.$id, $headers, $query);
         $data = json_decode($response->raw_body, true);
 
         $character = $data['data']['results'][0];
@@ -66,7 +66,7 @@ class MarvelApi
         $query = $this->prepareQuery();
         $query['limit'] = 3;
         $query['orderBy'] = 'onsaleDate';
-        $response = Unirest\Request::get('http://gateway.marvel.com/v1/public/characters/'.$id.'/comics', $headers, $query);
+        $response = Unirest\Request::get('https://gateway.marvel.com/v1/public/characters/'.$id.'/comics', $headers, $query);
         $data = json_decode($response->raw_body, true);
         $list = $data['data']['results'];
         $comics = [];
